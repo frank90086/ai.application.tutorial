@@ -46,3 +46,7 @@
 
 - 教材裡的 Claude 模型 ID、價格與參數對照 2026 年 9 月的官方 SDK 文件，MCP 部分對照官方教學。LLM API 變動很快，開始每週前先確認官方快速入門有沒有更新；與教材不一致時，以官方文件為準。
 - 這是個人學習教材與作品集專案，不是官方課程；範例中的金額、交易與測試數字都是假資料或示意。
+
+## 授權
+
+教材內容（課程文字、學習計畫與圖表）採用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant)：可以自由分享與改作，包含商業用途，但必須標示原作者與出處。程式碼（`lessons/build.py`、`lessons/assets/` 與範例程式碼片段）採用 MIT License。詳見 [LICENSE](LICENSE)。
