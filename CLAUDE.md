@@ -4,9 +4,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 目前狀態
 
-這個 repo 還沒有程式碼。唯一的內容是 [AI 應用工程師 4–8 週學習計畫.md](AI%20%E6%87%89%E7%94%A8%E5%B7%A5%E7%A8%8B%E5%B8%AB%204%E2%80%938%20%E9%80%B1%E5%AD%B8%E7%BF%92%E8%A8%88%E7%95%AB.md)，它同時是這個專案的規格書與路線圖：八週逐週把能力疊加到同一個 repo，最後交出一份作品集。
+這個 repo 目前的內容是課程教材與學習計畫，畢業專題的程式碼還沒有開始累積：
 
-因此目前**沒有 build / lint / test 指令**。要動工時，先讀學習計畫對應那一週的「實作任務」，再依下面的約定建立結構，不要自己另發明一套工具鏈。
+- [README.md](README.md)：給第一次進來的人看的入口（適合誰、課表、怎麼開始）。
+- [AI 應用工程師 4–8 週學習計畫.md](AI%20%E6%87%89%E7%94%A8%E5%B7%A5%E7%A8%8B%E5%B8%AB%204%E2%80%938%20%E9%80%B1%E5%AD%B8%E7%BF%92%E8%A8%88%E7%95%AB.md)：專案的規格書與路線圖，八週逐週把能力疊加到同一個 repo，最後交出一份作品集。
+- `lessons/`：依學習計畫做成的 HTML 課程（見下方「課程教材」一節）；根目錄 `index.html` 只是轉址到 `lessons/index.html`，讓 GitHub Pages 以 repo 根目錄為來源時首頁能直接進課程索引。
+
+因此目前**沒有畢業專題的 build / lint / test 指令**（教材的建置指令見下方）。要動工時，先讀學習計畫對應那一週的「實作任務」，再依下面的約定建立結構，不要自己另發明一套工具鏈。
 
 ## 畢業專題架構：金流異常處理助手
 
@@ -46,7 +50,7 @@ W1 的 `llm-basics` 是獨立練習 repo；W2 起的成果都疊在這個 repo �
 
 ## Repo 衛生注意事項
 
-`.gitignore` 是 Visual Studio 的模板（repo 原本是 .NET 專案的殼），尾端已補上 Python / uv 與機密檔案的規則：`.venv/`、`.env`、`.env.*`（但保留 `.env.example`）、`.pytest_cache/`、`.ruff_cache/`。
+`.gitignore` 是 Visual Studio 的模板（repo 原本是 .NET 專案的殼），尾端已補上 Python / uv 與機密檔案的規則：`.venv/`、`.env`、`.env.*`（但保留 `.env.example`）、`.pytest_cache/`、`.ruff_cache/`。`.python-version` **不要**忽略——它要提交進 repo，uv 才能在每台機器上釘住同一個 Python 版本。
 
 原本模板裡還有一條 `docker-compose.yml`（會讓 compose 檔被靜默忽略），已經刪掉——W3 的 pgvector 與 W6 的 Langfuse 都需要把 compose 檔提交進 repo。新建 compose 檔時建議用 `compose.yaml`，那是 Docker Compose v2 的官方建議檔名。
 
