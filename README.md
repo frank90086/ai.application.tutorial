@@ -4,7 +4,7 @@
 
 每兩週學會一個能力並交出一個里程碑，所有程式碼逐週疊加在同一個畢業專題上——**金流異常處理助手**：客服人員用自然語言問交易問題，agent 查交易、查文件、擬回覆，遇到退款先停下來等人核准。
 
-👉 **[開始上課：AI 應用工程師 8 週課程](https://frank90086.github.io/ai.application.tutorial/)**（GitHub Pages，首頁會自動轉到課程索引；在本機則直接用瀏覽器打開 `lessons/index.html`，每一課都是自給自足的 HTML，不需要架伺服器）
+👉 **[開始上課：AI 應用工程師 8 週課程](https://ai.tutorial.cafaemon.com/)**（GitHub Pages，首頁會自動轉到課程索引；在本機則直接用瀏覽器打開 `lessons/index.html`，每一課都是自給自足的 HTML，不需要架伺服器）
 
 ## 適合誰
 

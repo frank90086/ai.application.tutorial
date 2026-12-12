@@ -276,14 +276,30 @@ var LEGACY = PAGE === "01-llm-api-basics";    /* 第 1 課原本用 l1-* 當鍵�
 wireTasks("tasks", "taskBar", "taskPc", PAGE + "-tasks", LEGACY ? "l1-tasks" : null);
 wireTasks("tasks2", "taskBar2", "taskPc2", PAGE + "-bonus", LEGACY ? "l1-bonus" : null);
 
-/* ---------- 測驗 ---------- */
-Array.prototype.forEach.call(document.querySelectorAll("#quiz .q"), function(q){
-  var btn = q.querySelector(".q-btn"), ans = q.querySelector(".q-a");
-  btn.addEventListener("click", function(){
-    var on = ans.classList.toggle("on");
-    btn.textContent = on ? "收起答案" : "看答案";
+/* ---------- 測驗（展開狀態會記住，重新整理不消失） ---------- */
+(function(){
+  var qs = document.querySelectorAll("#quiz .q");
+  if (!qs.length) return;
+  var key = PAGE + "-quiz";
+  var open = [];
+  try { open = JSON.parse(store(key) || "[]") || []; } catch(e){ open = []; }
+  Array.prototype.forEach.call(qs, function(q, i){
+    var btn = q.querySelector(".q-btn"), ans = q.querySelector(".q-a");
+    var label = btn.textContent; /* 保留各課原本的按鈕文字（例如「看答題素材」） */
+    function render(on){
+      ans.classList.toggle("on", on);
+      btn.textContent = on ? "收起答案" : label;
+      btn.setAttribute("aria-expanded", on ? "true" : "false");
+    }
+    render(open.indexOf(i) !== -1);
+    btn.addEventListener("click", function(){
+      var on = !ans.classList.contains("on");
+      render(on);
+      open = on ? open.concat([i]) : open.filter(function(x){ return x !== i; });
+      store(key, JSON.stringify(open));
+    });
   });
-});
+})();
 
 /* ---------- 成本計算器 ---------- */
 (function(){
@@ -324,4 +340,34 @@ Array.prototype.forEach.call(document.querySelectorAll("#quiz .q"), function(q){
   calc();
 })();
 
+})();
+
+
+/* ---------- 閱讀進度條 + 回到頂部 ---------- */
+(function(){
+  var bar = document.createElement("div");
+  bar.className = "read-progress";
+  bar.setAttribute("aria-hidden", "true");
+  document.body.appendChild(bar);
+  var top = document.createElement("button");
+  top.className = "to-top";
+  top.type = "button";
+  top.textContent = "↑";
+  top.setAttribute("aria-label", "回到頂部");
+  document.body.appendChild(top);
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  top.addEventListener("click", function(){
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  });
+  var ticking = false;
+  function update(){
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (max > 0 ? Math.min(100, window.scrollY / max * 100) : 0) + "%";
+    top.classList.toggle("on", window.scrollY > 700);
+    ticking = false;
+  }
+  window.addEventListener("scroll", function(){
+    if (!ticking){ ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
 })();

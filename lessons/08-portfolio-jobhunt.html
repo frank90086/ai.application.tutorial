@@ -265,6 +265,128 @@ tbody tr:nth-child(even){background:var(--bg-2)}
 ::selection{background:var(--mark-bg); color:var(--fg)}
 @media print{.sidebar,.fab,.scrim{display:none!important} .main{padding:0} .q-a{display:block!important}}
 
+
+/* ============ Fancy 視覺層（2026-12 入口與課程整體升級） ============
+   只疊加覆寫，不改原本的版面結構與 class 名稱；深/淺色都靠既有 token。 */
+:root{--violet:#6a4dff; --amber:#ff9f43; --grad:linear-gradient(92deg, var(--accent), var(--violet))}
+body{
+  background:
+    radial-gradient(880px 460px at 88% -8%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%),
+    radial-gradient(680px 420px at -12% 34%, color-mix(in srgb, var(--violet) 13%, transparent), transparent 60%),
+    radial-gradient(560px 380px at 112% 78%, color-mix(in srgb, var(--amber) 10%, transparent), transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
+}
+::selection{background:color-mix(in srgb, var(--accent) 32%, transparent)}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:4px}
+
+/* 閱讀進度條 + 回到頂部（lesson.js 注入） */
+.read-progress{position:fixed; inset:0 auto auto 0; height:3px; width:0; z-index:90; background:var(--grad)}
+.to-top{
+  position:fixed; right:1rem; bottom:1rem; z-index:70; width:2.6rem; height:2.6rem;
+  border:1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); border-radius:50%;
+  background:color-mix(in srgb, var(--bg-2) 88%, transparent); color:var(--accent-2);
+  font:inherit; font-weight:900; cursor:pointer; backdrop-filter:blur(8px);
+  box-shadow:0 14px 30px -14px color-mix(in srgb, var(--violet) 70%, transparent);
+  opacity:0; pointer-events:none; transform:translateY(8px); transition:opacity .2s, transform .2s;
+}
+.to-top.on{opacity:1; pointer-events:auto; transform:none}
+
+/* 側邊欄與目錄 */
+.sidebar{
+  background:linear-gradient(180deg, color-mix(in srgb, var(--accent) 10%, var(--bg-2)), var(--bg-2) 42%, color-mix(in srgb, var(--violet) 8%, var(--bg-2)));
+}
+.sb-kicker{color:var(--accent-2)}
+.sb-title{font-size:1.08rem; letter-spacing:-.01em}
+.toc a{border-left:0; border-radius:9px; transition:background .15s, color .15s, transform .15s}
+.toc a:hover{transform:translateX(2px)}
+.toc a.active{
+  color:#fff; font-weight:700; border-left:0;
+  background:var(--grad);
+  box-shadow:0 10px 22px -12px color-mix(in srgb, var(--violet) 85%, transparent);
+}
+.fab{border-radius:999px; backdrop-filter:blur(8px); background:color-mix(in srgb, var(--bg-2) 88%, transparent)}
+.fab:hover{border-color:color-mix(in srgb, var(--accent) 55%, var(--line))}
+
+/* Hero 與標題 */
+.hero{
+  position:relative; overflow:hidden; isolation:isolate;
+  border:1px solid color-mix(in srgb, var(--accent) 32%, var(--line));
+  border-radius:22px; padding:2.1rem 2rem 1.9rem; margin-bottom:2.6rem;
+  background:linear-gradient(150deg, color-mix(in srgb, var(--accent) 13%, var(--bg-2)), var(--bg-2) 55%, color-mix(in srgb, var(--violet) 11%, var(--bg-2)));
+  box-shadow:0 24px 56px -30px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+.hero::before{content:""; position:absolute; z-index:-1; width:300px; height:300px; right:-100px; top:-140px; border-radius:50%;
+  background:radial-gradient(circle, color-mix(in srgb, var(--accent) 42%, transparent), transparent 65%)}
+.hero .kicker{
+  display:inline-flex; padding:.3rem .78rem; border-radius:999px;
+  background:color-mix(in srgb, var(--accent) 15%, transparent);
+  border:1px solid color-mix(in srgb, var(--accent) 38%, transparent); color:var(--accent-2);
+}
+h1{
+  font-size:clamp(1.9rem,5vw,2.6rem);
+  background:linear-gradient(92deg, var(--fg) 18%, var(--accent-2) 64%, var(--violet));
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;
+}
+.fact{background:color-mix(in srgb, var(--bg) 55%, transparent); backdrop-filter:blur(6px); padding:.36rem .82rem}
+h2{display:flex; align-items:baseline; gap:.15rem}
+h2 .num{
+  flex:0 0 auto; display:inline-grid; place-items:center; min-width:2rem; height:2rem; padding:0 .35rem;
+  border-radius:10px; color:#fff; font-size:1rem; margin-right:.65rem; transform:translateY(.28rem);
+  background:var(--grad); box-shadow:0 10px 20px -10px color-mix(in srgb, var(--violet) 85%, transparent);
+}
+h3{position:relative; padding-left:.85rem}
+h3::before{content:""; position:absolute; left:0; top:.18em; bottom:.18em; width:4px; border-radius:999px; background:var(--grad)}
+a{text-decoration-color:color-mix(in srgb, var(--accent) 55%, transparent)}
+a:hover{text-decoration-thickness:2px}
+code{border:1px solid color-mix(in srgb, var(--line) 70%, transparent)}
+
+/* 卡片類元件：統一圓角、陰影與漸層邊 */
+.cb,.anno,.box,.tasks,.calc,.quiz,.flow,.deliver{border-radius:16px}
+.cb,.anno,.tasks,.calc,.quiz,.flow{box-shadow:0 16px 36px -26px color-mix(in srgb, var(--fg) 45%, transparent)}
+.cb-bar,.anno-head,.tasks-head,.calc-head{
+  background:linear-gradient(92deg, color-mix(in srgb, var(--accent) 10%, var(--bg-2)), var(--bg-2) 60%, color-mix(in srgb, var(--violet) 8%, var(--bg-2)));
+}
+.cb-copy,.q-btn{border-radius:999px; padding:.24rem .72rem; transition:border-color .15s, color .15s, transform .15s}
+.cb-copy:hover,.q-btn:hover{border-color:color-mix(in srgb, var(--accent) 60%, var(--line)); transform:translateY(-1px)}
+.box{border-left-width:5px; box-shadow:0 14px 32px -26px color-mix(in srgb, var(--fg) 45%, transparent)}
+.deliver{
+  border:1px solid color-mix(in srgb, var(--accent) 50%, var(--line));
+  background:linear-gradient(150deg, color-mix(in srgb, var(--accent) 16%, var(--bg-2)), var(--bg-2) 65%, color-mix(in srgb, var(--violet) 10%, var(--bg-2)));
+  box-shadow:0 20px 42px -28px color-mix(in srgb, var(--accent) 65%, transparent);
+}
+.tw{border:1px solid var(--line); border-radius:14px; box-shadow:0 16px 36px -28px color-mix(in srgb, var(--fg) 45%, transparent)}
+.tw table{margin:0}
+th{background:linear-gradient(180deg, color-mix(in srgb, var(--accent) 12%, var(--bg-2)), var(--bg-2))}
+tbody tr{transition:background .12s}
+tbody tr:hover{background:var(--accent-bg)}
+.bar{height:8px}
+.bar i{background:var(--grad); transition:width .45s ease}
+.task{transition:background .15s}
+.task:hover{background:color-mix(in srgb, var(--accent) 6%, transparent)}
+.task input{width:1.15rem; height:1.15rem}
+.q-q .qn{
+  display:inline-grid; place-items:center; width:1.55rem; height:1.55rem; border-radius:50%;
+  color:#fff; font-size:.8rem; background:var(--grad);
+}
+.q-a .ans{border-radius:0 12px 12px 0}
+.tag{border-radius:999px; padding:.12rem .55rem}
+.foot{border-top:1px dashed color-mix(in srgb, var(--accent) 40%, var(--line))}
+
+@media (max-width:640px){
+  .hero{padding:1.6rem 1.25rem 1.4rem; border-radius:18px}
+  h2 .num{min-width:1.75rem; height:1.75rem; font-size:.9rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important; scroll-behavior:auto!important}
+  .toc a:hover,.cb-copy:hover,.q-btn:hover{transform:none}
+}
+@media print{
+  body{background:#fff}
+  .hero{box-shadow:none}
+  .read-progress,.to-top{display:none!important}
+}
+
 </style>
 <!--SHARED-CSS:END-->
 </head>
@@ -1092,14 +1214,30 @@ var LEGACY = PAGE === "01-llm-api-basics";    /* 第 1 課原本用 l1-* 當鍵�
 wireTasks("tasks", "taskBar", "taskPc", PAGE + "-tasks", LEGACY ? "l1-tasks" : null);
 wireTasks("tasks2", "taskBar2", "taskPc2", PAGE + "-bonus", LEGACY ? "l1-bonus" : null);
 
-/* ---------- 測驗 ---------- */
-Array.prototype.forEach.call(document.querySelectorAll("#quiz .q"), function(q){
-  var btn = q.querySelector(".q-btn"), ans = q.querySelector(".q-a");
-  btn.addEventListener("click", function(){
-    var on = ans.classList.toggle("on");
-    btn.textContent = on ? "收起答案" : "看答案";
+/* ---------- 測驗（展開狀態會記住，重新整理不消失） ---------- */
+(function(){
+  var qs = document.querySelectorAll("#quiz .q");
+  if (!qs.length) return;
+  var key = PAGE + "-quiz";
+  var open = [];
+  try { open = JSON.parse(store(key) || "[]") || []; } catch(e){ open = []; }
+  Array.prototype.forEach.call(qs, function(q, i){
+    var btn = q.querySelector(".q-btn"), ans = q.querySelector(".q-a");
+    var label = btn.textContent; /* 保留各課原本的按鈕文字（例如「看答題素材」） */
+    function render(on){
+      ans.classList.toggle("on", on);
+      btn.textContent = on ? "收起答案" : label;
+      btn.setAttribute("aria-expanded", on ? "true" : "false");
+    }
+    render(open.indexOf(i) !== -1);
+    btn.addEventListener("click", function(){
+      var on = !ans.classList.contains("on");
+      render(on);
+      open = on ? open.concat([i]) : open.filter(function(x){ return x !== i; });
+      store(key, JSON.stringify(open));
+    });
   });
-});
+})();
 
 /* ---------- 成本計算器 ---------- */
 (function(){
@@ -1140,6 +1278,36 @@ Array.prototype.forEach.call(document.querySelectorAll("#quiz .q"), function(q){
   calc();
 })();
 
+})();
+
+
+/* ---------- 閱讀進度條 + 回到頂部 ---------- */
+(function(){
+  var bar = document.createElement("div");
+  bar.className = "read-progress";
+  bar.setAttribute("aria-hidden", "true");
+  document.body.appendChild(bar);
+  var top = document.createElement("button");
+  top.className = "to-top";
+  top.type = "button";
+  top.textContent = "↑";
+  top.setAttribute("aria-label", "回到頂部");
+  document.body.appendChild(top);
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  top.addEventListener("click", function(){
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  });
+  var ticking = false;
+  function update(){
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (max > 0 ? Math.min(100, window.scrollY / max * 100) : 0) + "%";
+    top.classList.toggle("on", window.scrollY > 700);
+    ticking = false;
+  }
+  window.addEventListener("scroll", function(){
+    if (!ticking){ ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
 })();
 
 </script>
