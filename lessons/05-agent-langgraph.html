@@ -571,6 +571,7 @@ class AgentState(TypedDict):
     intent: Literal["transaction", "docs", "both", "refund", "other"]
     order_id: str | None
     transaction: dict | None
+    error: str | None
     doc_hits: list[dict]
     draft_reply: str
     needs_refund: bool
@@ -582,7 +583,7 @@ class AgentState(TypedDict):
   <div class="note" data-line="7"><div class="note-n">2</div><div>一般欄位的規則是<strong>「後寫的覆蓋先寫的」</strong>。節點回傳 <code>{"question": "x"}</code> 就把這欄換成 "x"。</div></div>
   <div class="note" data-line="8"><div class="note-n">3</div><div><code>Literal[...]</code> 限制只能是這幾個值之一。<strong>這和第 1 課 Pydantic 的 Enum 是同一個思路</strong>——把可能的值收斂到有限集合，下游才能放心用 <code>if</code> 比對。</div></div>
   <div class="note" data-line="10"><div class="note-n">4</div><div><code>dict | None</code>：還沒查到時是 <code>None</code>。<strong>LangGraph 不會幫你初始化欄位</strong>，所以每個可能還沒被賦值的欄位都要能接受 <code>None</code>。</div></div>
-  <div class="note" data-line="15"><div class="note-n">5</div><div><strong><code>Annotated[list[str], add]</code> 是 reducer</strong>——這一欄的更新規則不是「覆蓋」而是「用 <code>add</code> 合併」。對 list 來說 <code>add</code> 就是串接。</div></div>
+  <div class="note" data-line="16"><div class="note-n">5</div><div><strong><code>Annotated[list[str], add]</code> 是 reducer</strong>——這一欄的更新規則不是「覆蓋」而是「用 <code>add</code> 合併」。對 list 來說 <code>add</code> 就是串接。</div></div>
 </div>
 </div>
 
