@@ -453,7 +453,7 @@ tbody tr:hover{background:var(--accent-bg)}
 
 <div class="box tip">
   <p class="bt">關於這份教材的程式碼</p>
-  <p>所有 Claude 相關的程式碼、模型 ID 和價格，都是對照 2026 年 9 月的官方 SDK 文件寫的。LLM API 這兩年變動很大，<strong>網路上 2024–2025 年的教學有不少參數已經會直接回報 400 錯誤</strong>（最經典的就是 <code>temperature</code>，<a href="#s4-temp">第 4 節</a>會詳細說）。如果你看到別的教學和這裡不一樣，先以官方文件為準。</p>
+  <p>所有 Claude 相關的程式碼、模型 ID 和價格，都是對照官方 SDK 文件寫的，並於 2026-12-13 逐項查核。LLM API 這兩年變動很大，<strong>網路上 2024–2025 年的教學有不少參數已經會直接回報 400 錯誤</strong>（最經典的就是 <code>temperature</code>，<a href="#s4-temp">第 4 節</a>會詳細說）。如果你看到別的教學和這裡不一樣，先以官方文件為準。</p>
 </div>
 
 <h2 id="s1"><span class="num">1</span>開發環境：uv 與虛擬環境</h2>
@@ -1054,7 +1054,8 @@ print(count.input_tokens)   # 這次請求的 input token 數</code></pre>
 <tbody>
 <tr><td>Claude Opus 5.5</td><td><code>claude-opus-5-5</code></td><td class="num-c">1M</td><td class="num-c">128K</td></tr>
 <tr><td>Claude Sonnet 5.5</td><td><code>claude-sonnet-5-5</code></td><td class="num-c">1M</td><td class="num-c">128K</td></tr>
-<tr><td>Claude Haiku 4.5</td><td><code>claude-haiku-4-5</code></td><td class="num-c">200K</td><td class="num-c">—</td></tr>
+<tr><td>Claude Haiku 5.5</td><td><code>claude-haiku-5-5</code></td><td class="num-c">1M</td><td class="num-c">128K</td></tr>
+<tr><td>Claude Haiku 4.5（legacy）</td><td><code>claude-haiku-4-5</code></td><td class="num-c">200K</td><td class="num-c">64K</td></tr>
 </tbody>
 </table>
 </div>
@@ -1073,9 +1074,8 @@ print(count.input_tokens)   # 這次請求的 input token 數</code></pre>
 <thead><tr><th>模型</th><th><code>temperature</code> / <code>top_p</code> / <code>top_k</code></th></tr></thead>
 <tbody>
 <tr><td><code>claude-opus-5-5</code>、<code>claude-opus-5</code></td><td><strong>已移除</strong>，送出回 400</td></tr>
-<tr><td><code>claude-sonnet-5-5</code></td><td><strong>只接受預設值</strong>，給非預設值回 400</td></tr>
-<tr><td><code>claude-haiku-4-5</code></td><td>仍可使用</td></tr>
-<tr><td>OpenAI 的模型</td><td>仍可使用（所以做雙供應商抽象時要注意）</td></tr>
+<tr><td><code>claude-sonnet-5-5</code>、<code>claude-haiku-5-5</code>、<code>claude-haiku-4-5</code></td><td><strong>已移除</strong>（API version <code>2026-10-21</code> 起，即使送預設值也回 400；Python SDK 2.x 預設即送此版本）</td></tr>
+<tr><td>OpenAI 的模型</td><td>依模型而定：現行推理模型多數不接受，僅特定設定（如 reasoning effort 為 <code>none</code>）支援</td></tr>
 </tbody>
 </table>
 </div>
@@ -1626,12 +1626,13 @@ u.cache_read_input_tokens      # 從快取讀的 token（約 0.1 倍價）</code
 <tbody>
 <tr><td><code>claude-opus-5-5</code></td><td class="num-c">$4.00</td><td class="num-c">$20.00</td><td>最強，困難推理與長流程代理</td></tr>
 <tr><td><code>claude-sonnet-5-5</code></td><td class="num-c">$2.00</td><td class="num-c">$10.00</td><td>日常開發與量大的生產流量</td></tr>
-<tr><td><code>claude-haiku-4-5</code></td><td class="num-c">$1.00</td><td class="num-c">$5.00</td><td>簡單、重視速度的任務</td></tr>
+<tr><td><code>claude-haiku-5-5</code></td><td class="num-c">$0.10–$0.50</td><td class="num-c">$0.50–$2.50</td><td>簡單、重視速度的任務（prompt ≤100K tokens 為低階價，超過為高階價）</td></tr>
+<tr><td><code>claude-haiku-4-5</code>（legacy）</td><td class="num-c">$1.00</td><td class="num-c">$5.00</td><td>舊模型，僅維護既有系統時考慮</td></tr>
 </tbody>
 </table>
 </div>
 
-<p class="small">價格為 2026 年 9 月的 Anthropic 第一方 API 費率。<strong>Output 比 Input 貴 5 倍</strong>——這是成本優化最重要的直覺：讓模型少講話比讓它少讀東西有效得多。</p>
+<p class="small">價格為 2026-12-13 查核的 Anthropic 第一方 API 費率。<strong>Output 比 Input 貴 5 倍</strong>——這是成本優化最重要的直覺：讓模型少講話比讓它少讀東西有效得多。</p>
 
 <div class="calc" id="calc">
   <div class="calc-head">成本計算器 · 用你自己的數字試算</div>
@@ -1899,7 +1900,7 @@ def call_with_retry(
 
 <div class="box warn">
   <p class="bt">新手最常見的過度設計</p>
-  <p>不要試著做一個「支援所有供應商所有參數」的通用包裝層。各家的參數差異很大（例如 <strong>Claude 現行模型沒有 <code>temperature</code>，OpenAI 有</strong>），硬要統一只會做出一個到處都是 <code>if provider == ...</code> 的怪物。</p>
+  <p>不要試著做一個「支援所有供應商所有參數」的通用包裝層。各家的參數差異很大（例如 <strong>Claude 現行模型沒有 <code>temperature</code>，OpenAI 推理模型多數也不接受</strong>），硬要統一只會做出一個到處都是 <code>if provider == ...</code> 的怪物。</p>
   <p><strong>正確做法是定義「你的應用需要什麼」</strong>——在這個專案裡就是「給我一段申訴文字，回我一個驗證過的 <code>ComplaintAnalysis</code>」。介面就這麼窄，各家自己想辦法滿足它。</p>
 </div>
 
@@ -2122,8 +2123,8 @@ response = local.chat.completions.create(
     <div class="q-q"><span class="qn">2</span><span>你照著某篇 2025 年的教學寫了 <code>temperature=0</code>，結果收到 400 錯誤。發生什麼事？現在該用什麼？</span></div>
     <button class="q-btn">看答案</button>
     <div class="q-a"><div class="ans">
-      <p><code>temperature</code>（以及 <code>top_p</code>、<code>top_k</code>）在現行 Claude 模型上<strong>已經移除</strong>，送出會被拒絕。<code>claude-opus-5-5</code> 和 <code>claude-opus-5</code> 直接 400；<code>claude-sonnet-5-5</code> 只接受預設值。</p>
-      <p>取代它的控制軸是 <code>output_config={"effort": ...}</code>，從 <code>low</code> 到 <code>max</code>，控制的是<strong>思考深度與 token 花費</strong>而不是隨機性。注意 <code>claude-haiku-4-5</code> 和 OpenAI 的模型還有 <code>temperature</code>——這是做雙供應商抽象層時要小心的地方。</p>
+      <p><code>temperature</code>（以及 <code>top_p</code>、<code>top_k</code>）在現行 Claude 模型上<strong>已經移除</strong>，送出會被拒絕。自 API version <code>2026-10-21</code> 起，所有模型即使送預設值也直接 400，Python SDK 2.x 預設即送此版本。</p>
+      <p>取代它的控制軸是 <code>output_config={"effort": ...}</code>，從 <code>low</code> 到 <code>max</code>，控制的是<strong>思考深度與 token 花費</strong>而不是隨機性。OpenAI 現行推理模型多數也不接受 <code>temperature</code>，僅特定設定支援——做雙供應商抽象層時要逐模型確認。</p>
     </div></div>
   </div>
   <div class="q">
@@ -2253,7 +2254,7 @@ response = local.chat.completions.create(
 
 <div class="foot">
   <p>AI 應用工程師 4–8 週學習計畫 · 第 1 週第 1 課<br>
-  Claude API 的模型 ID、價格與參數對照 2026 年 9 月官方 SDK 文件。LLM API 變動快，開始每週前先確認官方快速入門有沒有更新。</p>
+  Claude API 的模型 ID、價格與參數對照官方 SDK 文件。本課最後查核日期：2026-12-13。LLM API 變動快，開始每週前先確認官方快速入門有沒有更新。</p>
   <p><a href="index.html">← 課程索引</a> · <a href="02-tool-calling-mcp.html">第 2 課：Tool calling 與 Prompt 設計 →</a></p>
 </div>
 

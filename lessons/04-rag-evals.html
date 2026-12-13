@@ -1402,7 +1402,7 @@ if __name__ == "__main__":
 
 <div class="foot">
   <p>AI 應用工程師 4–8 週學習計畫 · 第 4 週第 4 課<br>
-  評分方法與 judge 設計原則參考 Anthropic 的 eval 建置指引；rerank API 對照 Voyage 官方文件；Postgres 中文斷詞的限制對照社群資料與 Postgres 全文檢索文件。</p>
+  評分方法與 judge 設計原則參考 Anthropic 的 eval 建置指引；rerank API 對照 Voyage 官方文件（現行型號 <code>rerank-3</code>／<code>rerank-3-lite</code>，Anthropic embeddings 指南已同步）；Postgres 中文斷詞的限制對照社群資料與 Postgres 全文檢索文件。便宜模型（query rewrite／judge）現行應評估 <code>claude-haiku-5-5</code>（prompt ≤100K tokens 時 $0.10/$0.50 每 1M tokens），<code>claude-haiku-4-5</code> 已屬 legacy。本課最後查核日期：2026-12-13。</p>
   <p><a href="03-rag-basics.html">← 回第 3 課</a> · <a href="index.html">課程索引</a> · <a href="05-agent-langgraph.html">第 5 課：Agent 與工作流 →</a></p>
 </div>
 

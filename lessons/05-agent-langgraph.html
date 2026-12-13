@@ -827,8 +827,8 @@ graph = builder.compile(checkpointer=checkpointer)</code></pre>
   <p class="bt">之後換成 PostgresSaver 時</p>
   <div class="cb" data-lang="python"><pre><code>from langgraph.checkpoint.postgres import PostgresSaver
 
-checkpointer = PostgresSaver.from_conn_string(DATABASE_URL)
-checkpointer.setup()        # 第一次要建資料表，記得呼叫</code></pre></div>
+with PostgresSaver.from_conn_string(DATABASE_URL) as checkpointer:
+    checkpointer.setup()    # 第一次要建資料表，記得呼叫；compile 與使用 graph 都要在 with 區塊內</code></pre></div>
   <p><code>PostgresSaver</code> 需要 <code>.setup()</code> 建表，<code>SqliteSaver</code> 不用——換過去時很容易忘記這一行。非同步版本是各自模組下的 <code>AsyncSqliteSaver</code> / <code>AsyncPostgresSaver</code>。</p>
 </div>
 
@@ -886,7 +886,7 @@ uv run python -m agent.cli --thread case-001 --resume yes</code></pre>
   <p class="bt">兩個很容易踩的點</p>
   <ol>
     <li><strong><code>recursion_limit</code> 是 config 的頂層 key，不在 <code>configurable</code> 裡面。</strong>放錯位置不會報錯，它只是<strong>不生效</strong>——然後你的防護等於不存在。</li>
-    <li><strong>預設值是 1000 步。</strong>這對「避免無限迴圈燒錢」來說形同沒有上限。<strong>一定要自己設一個合理的值</strong>，本週的流程 25 步綽綽有餘。</li>
+    <li><strong>預設值約一萬步（LangGraph 1.3.x 為 10,007 super-steps）。</strong>這對「避免無限迴圈燒錢」來說形同沒有上限。<strong>一定要自己設一個合理的值</strong>，本週的流程 25 步綽綽有餘。</li>
   </ol>
   <p>超過上限時會丟 <code>GraphRecursionError</code>，要接起來給使用者一個合理的訊息，不要讓它直接炸到使用者面前。</p>
 </div>
@@ -1086,7 +1086,7 @@ config={"configurable": {"thread_id": "x", "recursion_limit": 25}}
 
 # ✅
 config={"recursion_limit": 25, "configurable": {"thread_id": "x"}}</code></pre></div>
-      <p>另外注意<strong>預設值是 1000 步</strong>，對「避免燒錢」來說等於沒有上限，一定要自己設。</p>
+      <p>另外注意<strong>預設值約一萬步（LangGraph 1.3.x 為 10,007 super-steps）</strong>，對「避免燒錢」來說等於沒有上限，一定要自己設。</p>
     </div></div>
   </div>
   <div class="q">
@@ -1154,7 +1154,7 @@ config={"recursion_limit": 25, "configurable": {"thread_id": "x"}}</code></pre><
 
 <div class="foot">
   <p>AI 應用工程師 4–8 週學習計畫 · 第 5 週第 5 課<br>
-  LangGraph 的 API（State、reducer、interrupt、checkpointer、recursion_limit）對照 docs.langchain.com 官方文件；agent 設計判準參考 Anthropic 的 agent 設計指引。</p>
+  LangGraph 的 API（State、reducer、interrupt、checkpointer、recursion_limit）對照 docs.langchain.com 官方文件；版本基準 LangGraph 1.3.x（查核時最新 1.3.3），需要 Python 3.11 以上（Python 3.10 只會裝到 1.2.x）；<code>PostgresSaver.from_conn_string()</code> 回傳 context manager，須以 <code>with ... as checkpointer:</code> 使用並在其中呼叫 <code>setup()</code>；agent 設計判準參考 Anthropic 的 agent 設計指引。本課最後查核日期：2026-12-13。</p>
   <p><a href="04-rag-evals.html">← 回第 4 課</a> · <a href="index.html">課程索引</a> · <a href="06-evals-observability.html">第 6 課：Evals 與可觀測性 →</a></p>
 </div>
 
