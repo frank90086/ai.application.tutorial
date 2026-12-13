@@ -450,7 +450,7 @@ tbody tr:hover{background:var(--accent-bg)}
 
 <div class="box warn">
   <p class="bt">先確認你讀的是哪一版</p>
-  <p>OWASP 在 <strong>2026 年 8 月 4 日發布了 2026 版</strong>，項目和排序都和 2025 版不同。而且<strong>部分官網頁面可能還停在舊版</strong>——開始之前先確認你看的清單標的是哪一年。</p>
+  <p>OWASP 於 <strong>2026 年 9 月初公開宣布 2026 版</strong>，項目和排序都和 2025 版不同。而且<strong>部分官網頁面可能還停在舊版</strong>——開始之前先確認你看的清單標的是哪一年。</p>
   <p>2026 版的開發已經移到 GenAI Security Project 的 repo，那裡是最新的來源。</p>
 </div>
 
@@ -1086,7 +1086,7 @@ fly secrets set ANTHROPIC_API_KEY=sk-ant-xxx VOYAGE_API_KEY=pa-xxx
 
 # Cloud Run（先把金鑰放進 Secret Manager，再掛載成環境變數）
 gcloud run deploy payment-agent \
-  --image gcr.io/你的專案/payment-agent \
+  --image REGION-docker.pkg.dev/你的專案/REPO/payment-agent \
   --set-secrets=ANTHROPIC_API_KEY=anthropic-key:latest</code></pre>
 </div>
 
@@ -1095,7 +1095,7 @@ gcloud run deploy payment-agent \
   <p>你要把網址放進履歷，<strong>意思是任何人都可以用它，包含不懷好意的人</strong>。上線前至少要有：</p>
   <ol>
     <li><strong>速率限制</strong>——不然有人可以用你的 API key 跑他自己的任務。</li>
-    <li><strong>每日成本上限</strong>——在 Anthropic Console 設硬上限，這是最後一道防線。</li>
+    <li><strong>每月成本上限</strong>——在 Anthropic Console 設每月 spend limit 硬上限（無每日硬上限，每日上限要在應用層自行實作），這是最後一道防線。</li>
     <li><strong>一個明顯的 demo 聲明</strong>——說明這是示範系統、使用假資料、不要輸入真實個資。</li>
   </ol>
   <p>第 3 點除了保護你，<strong>也展現了你知道這類系統該怎麼被負責任地呈現</strong>。</p>
@@ -1310,7 +1310,7 @@ gcloud run deploy payment-agent \
 
 <div class="foot">
   <p>AI 應用工程師 4–8 週學習計畫 · 第 7 週第 7 課<br>
-  OWASP GenAI LLM Top 10 2026 版清單對照 GenAI Security Project 官方 repo（2026 年 8 月 4 日發布）；金管會六大核心原則對照金管會公開資料（2024 年 6 月 20 日發布），實作前請自行下載指引全文閱讀。</p>
+  OWASP GenAI LLM Top 10 2026 版清單對照 GenAI Security Project 官方資料（2026 年 9 月初公開宣布；排序權重為社群投票 75%、事件資料 25%）；金管會六大核心原則對照金管會公開資料（2024 年 6 月 20 日發布），實作前請自行下載指引全文閱讀。Anthropic Console 的 spend limit 為每月上限，無每日硬上限，每日上限須在應用層自行實作；Cloud Run 預設私有，公開 demo 需加 <code>--allow-unauthenticated</code> 並讀取 <code>PORT</code> 環境變數；舊式統一證號（2 英文+8 數字）可使用至 2030-12-31，PII 遮罩須一併涵蓋。本課最後查核日期：2026-12-13。</p>
   <p><a href="06-evals-observability.html">← 回第 6 課</a> · <a href="index.html">課程索引</a> · <a href="08-portfolio-jobhunt.html">第 8 課：收尾與求職準備 →</a></p>
 </div>
 

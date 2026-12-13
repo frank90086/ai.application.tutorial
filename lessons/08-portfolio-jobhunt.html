@@ -726,7 +726,7 @@ tbody tr:hover{background:var(--accent-bg)}
     <div class="q-a"><div class="ans">
       <p><strong>照「免費的先做、有代價的後做」排序：</strong></p>
       <ul>
-        <li><strong>Prompt caching</strong>（免費，只要前綴穩定）——工具迴圈多輪時效果最明顯。注意任何會變的東西都要移到標記點之後。</li>
+        <li><strong>Prompt caching</strong>（低成本但非免費：cache write 收 1.25–2 倍輸入價，命中讀取才便宜；前綴須穩定）——工具迴圈多輪時效果最明顯。注意任何會變的東西都要移到標記點之後。</li>
         <li><strong>輸出比輸入貴約 5 倍</strong>——所以「讓模型少講話」的效益遠大於「讓它少讀東西」。用 enum、限制輸出長度、分類任務的 <code>max_tokens</code> 設小。</li>
         <li><strong>降低 effort</strong>——比換模型更該先試的一步。</li>
         <li><strong>混合模型</strong>——輸出空間受限的節點（意圖判斷、judge）用便宜模型。但要注意 cache 是綁模型的。</li>
@@ -781,7 +781,7 @@ tbody tr:hover{background:var(--accent-bg)}
 
 <h2 id="s6"><span class="num">6</span>投履歷與回饋循環</h2>
 
-<p>計畫建議在 104、CakeResume、LinkedIn、iPAS 人才媒合平台<strong>各投 3–5 個</strong>「AI 應用工程師」職缺。重點不是數量，是<strong>建立回饋循環</strong>。</p>
+<p>計畫建議在 104、Cake（原 CakeResume，2024-07-01 更名）、LinkedIn、iPAS 人才媒合平台<strong>各投 3–5 個</strong>「AI 應用工程師」職缺。重點不是數量，是<strong>建立回饋循環</strong>。</p>
 
 <div class="box warn">
   <p class="bt">不要一次投 50 個</p>
@@ -927,7 +927,7 @@ tbody tr:hover{background:var(--accent-bg)}
 
 <div class="foot">
   <p>AI 應用工程師 4–8 週學習計畫 · 第 8 週第 8 課 · <strong>課程完</strong><br>
-  八週的技術內容對照各官方文件撰寫；本課為成果包裝與求職流程建議，不含技術規格。</p>
+  八週的技術內容對照各官方文件撰寫；本課為成果包裝與求職流程建議，不含技術規格。註：prompt caching 並非免費，cache write 收費 1.25 倍（5 分鐘）／2 倍（1 小時）輸入價，命中後讀取才便宜；iPAS 人才媒合平台為獲證者專屬；文中範例數字須換成自己的實測值。本課最後查核日期：2026-12-13。</p>
   <p><a href="07-security-deploy.html">← 回第 7 課</a> · <a href="index.html">課程索引</a></p>
 </div>
 

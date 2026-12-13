@@ -839,7 +839,7 @@ messages = FEW_SHOT + [{"role": "user", "content": user_input}]</code></pre>
 }</code></pre>
 </div>
 <div class="notes">
-  <div class="note" data-line="2"><div class="note-n">1</div><div><strong><code>name</code></strong>：模型用這個名字指定要呼叫哪個工具，你的程式也用它來路由。只能用英數和底線。</div></div>
+  <div class="note" data-line="2"><div class="note-n">1</div><div><strong><code>name</code></strong>：模型用這個名字指定要呼叫哪個工具，你的程式也用它來路由。只能用英數、底線和連字號（<code>^[a-zA-Z0-9_-]{1,128}$</code>）。</div></div>
   <div class="note" data-line="3"><div class="note-n">2</div><div><strong><code>description</code> 是最重要的欄位</strong>，因為它是模型唯一的判斷依據——決定「什麼時候該用這個工具」。寫得含糊，模型就會在不該查的時候查、該查的時候不查。注意最後一句是<strong>使用時機的限制</strong>，不只是功能描述。</div></div>
   <div class="note" data-line="8"><div class="note-n">3</div><div><code>strict: True</code> 保證模型產生的參數<strong>一定符合 schema</strong>。用了它，schema 就必須有 <code>additionalProperties: false</code> 和 <code>required</code>。</div></div>
   <div class="note" data-line="9"><div class="note-n">4</div><div><strong><code>input_schema</code></strong>：參數的 JSON Schema。和第 1 課的 structured output 是同一套東西——都是用 schema 約束模型的輸出。</div></div>
@@ -1218,7 +1218,7 @@ print(f"未快取   {u.input_tokens}")</code></pre>
 
 <div class="box tip">
   <p class="bt">什麼時候值得開</p>
-  <p>快取寫入要付 1.25 倍價格，所以<strong>至少要被讀到兩次才回本</strong>（1.25 + 0.1 = 1.35 倍，比不快取的 2 倍便宜）。</p>
+  <p>快取寫入要付 1.25 倍價格，所以<strong>至少要被讀到兩次才回本</strong>（1.25 + 0.05 = 1.30 倍，比不快取的 2 倍便宜）。</p>
   <p>預設的快取存活時間是 <strong>5 分鐘</strong>，而且每次讀取都會重新計時。工具迴圈的每一輪間隔只有幾秒，所以<strong>一次對話裡的多輪工具呼叫一定會命中</strong>——這就是最划算的使用情境，也是這週該開它的理由。</p>
 </div>
 
@@ -1625,7 +1625,7 @@ code ~/Library/Application\ Support/Claude/claude_desktop_config.json</code></pr
 
 <div class="foot">
   <p>AI 應用工程師 4–8 週學習計畫 · 第 2 週第 2 課<br>
-  Claude API 參數對照 2026 年 9 月官方 SDK 文件；MCP 的 <code>MCPServer</code> 類別與 Claude Desktop 設定格式對照 modelcontextprotocol.io 官方 build server 教學。</p>
+  Claude API 參數對照官方 SDK 文件；MCP 對照 2026-07-28 規格（無 <code>initialize</code> 握手、無 protocol session、每請求於 <code>_meta</code> 帶 protocol version 與 client capabilities、server 必須實作 <code>server/discover</code>；SDK 會自動處理，教材的 <code>MCPServer</code> 寫法仍可運作）與 modelcontextprotocol.io 官方教學。本課最後查核日期：2026-12-13。</p>
   <p><a href="01-llm-api-basics.html">← 回第 1 課</a> · <a href="index.html">課程索引</a> · <a href="03-rag-basics.html">第 3 課：RAG 基礎 →</a></p>
 </div>
 

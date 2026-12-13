@@ -841,10 +841,10 @@ jobs:
           --health-retries 10
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v10
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
       - name: Install dependencies
         run: uv sync
@@ -865,7 +865,7 @@ jobs:
   <div class="note" data-line="3"><div class="note-n">1</div><div>推到 main 和開 PR 時觸發。<strong>PR 時跑是重點</strong>——合併前就知道有沒有壞。</div></div>
   <div class="note" data-line="11"><div class="note-n">2</div><div><code>services</code> 讓 GitHub 幫你起一個容器。<strong>這樣 CI 裡就有 Postgres + pgvector 可用</strong>，不用自己裝。</div></div>
   <div class="note" data-line="21"><div class="note-n">3</div><div><code>--health-cmd</code> 很重要：<strong>容器啟動不等於資料庫可以連</strong>。沒有健康檢查的話，你的測試會在資料庫還沒 ready 時就跑，然後隨機失敗。</div></div>
-  <div class="note" data-line="29"><div class="note-n">4</div><div>官方的 uv action，不用自己寫安裝腳本。<strong>版本號會變，用之前先看一下它的 README 現在是第幾版</strong>——我寫這份教材時是 v10。更嚴謹的做法是釘在某個 commit SHA（<code>@&lt;sha&gt; # v10.1.0</code>），那也是它 README 的示範寫法，而且正好對應 OWASP 的 <code>LLM04 Supply Chain</code>：<strong>第三方 action 和你的套件一樣是供應鏈的一環</strong>。</div></div>
+  <div class="note" data-line="29"><div class="note-n">4</div><div>官方的 uv action，不用自己寫安裝腳本。<strong>版本號會變，用之前先看一下它的 README 現在是第幾版</strong>——setup-uv 自 v8 起不再發布 major 浮動 tag，<code>@v10</code> 無法解析，必須釘完整版本或 commit SHA（如 <code>@36300bab… # v10.4.2</code>），那也是它 README 的示範寫法，而且正好對應 OWASP 的 <code>LLM04 Supply Chain</code>：<strong>第三方 action 和你的套件一樣是供應鏈的一環</strong>。</div></div>
   <div class="note" data-line="32"><div class="note-n">5</div><div><code>uv sync</code> 照 <code>uv.lock</code> 重建環境——<strong>這就是第 1 課強調 lock 檔要進 git 的理由</strong>，CI 裝的版本和你本機完全一樣。</div></div>
   <div class="note" data-line="35"><div class="note-n">6</div><div>CI 裡要有索引才能測檢索。<strong>用一小份固定的 fixture 文件</strong>，不要在 CI 裡抓網頁——慢、不穩、而且可能違反對方的使用條款。</div></div>
   <div class="note" data-line="38"><div class="note-n">7</div><div><code>${{ secrets.X }}</code> 從 repo 的 Settings → Secrets 讀取。<strong>金鑰絕對不能寫在 workflow 檔案裡</strong>，那個檔案是公開的。</div></div>
@@ -912,8 +912,8 @@ jobs:
       github.event.label.name == 'run-e2e'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v10
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - run: uv sync
       - run: uv run pytest -m e2e -v
         env:
@@ -1248,7 +1248,7 @@ def percentiles(values: list[float]) -> dict[str, float]:
 
 <div class="foot">
   <p>AI 應用工程師 4–8 週學習計畫 · 第 6 週第 6 課<br>
-  Langfuse 的自架方式、環境變數與 LangGraph 整合對照 langfuse.com 官方文件；評分與 judge 設計原則參考 Anthropic 的 eval 建置指引。</p>
+  Langfuse 的自架方式、環境變數與 LangGraph 整合對照 langfuse.com 官方文件（核心為 MIT 授權，Enterprise Edition 模組為商業授權；現行 Compose 共 7 個服務，含 Redis 與 AI Gateway；Python SDK v5 需 Python 3.11 以上且 self-hosted server 需 v4.59.0 以上）；評分與 judge 設計原則參考 Anthropic 的 eval 建置指引。本課最後查核日期：2026-12-13。</p>
   <p><a href="05-agent-langgraph.html">← 回第 5 課</a> · <a href="index.html">課程索引</a> · <a href="07-security-deploy.html">第 7 課：安全、合規與部署 →</a></p>
 </div>
 
